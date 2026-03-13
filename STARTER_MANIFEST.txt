@@ -1,4 +1,8 @@
 /home/mikes/projects/new-project-starter/.github/workflows/ci.yml
+/home/mikes/projects/new-project-starter/.github/workflows/release-please.yml
+/home/mikes/projects/new-project-starter/.release-please-config.json
+/home/mikes/projects/new-project-starter/.release-please-manifest.json
+/home/mikes/projects/new-project-starter/CHANGELOG.md
 /home/mikes/projects/new-project-starter/LICENSE
 /home/mikes/projects/new-project-starter/README.md
 /home/mikes/projects/new-project-starter/STARTER_MANIFEST.txt
@@ -105,11 +109,11 @@
 /home/mikes/projects/new-project-starter/template/apps/web/src/app.html
 /home/mikes/projects/new-project-starter/template/apps/web/src/lib/components/marketing/hero.svelte
 /home/mikes/projects/new-project-starter/template/apps/web/src/lib/components/marketing/hero.test.ts
+/home/mikes/projects/new-project-starter/template/apps/web/src/lib/page-route.test.ts
 /home/mikes/projects/new-project-starter/template/apps/web/src/lib/utils.test.ts
 /home/mikes/projects/new-project-starter/template/apps/web/src/lib/utils.ts
 /home/mikes/projects/new-project-starter/template/apps/web/src/routes/+layout.svelte
 /home/mikes/projects/new-project-starter/template/apps/web/src/routes/+page.svelte
-/home/mikes/projects/new-project-starter/template/apps/web/src/routes/+page.test.ts
 /home/mikes/projects/new-project-starter/template/apps/web/svelte.config.js
 /home/mikes/projects/new-project-starter/template/apps/web/tests/e2e/smoke.spec.ts
 /home/mikes/projects/new-project-starter/template/apps/web/tsconfig.json
@@ -144,6 +148,7 @@
 /home/mikes/projects/new-project-starter/template/docs/TEST_PLAN.md
 /home/mikes/projects/new-project-starter/template/docs/UI_WIREFRAMES.md
 /home/mikes/projects/new-project-starter/template/docs/go_interfaces/interfaces.go
+/home/mikes/projects/new-project-starter/template/docs/openapi/index.html
 /home/mikes/projects/new-project-starter/template/docs/openapi/openapi.yaml
 /home/mikes/projects/new-project-starter/template/docs/reviews/README.md
 /home/mikes/projects/new-project-starter/template/docs/schemas/resource.schema.json
@@ -158,6 +163,7 @@
 /home/mikes/projects/new-project-starter/template/examples/sql/README.md
 /home/mikes/projects/new-project-starter/template/frontend/README.md
 /home/mikes/projects/new-project-starter/template/go.mod
+/home/mikes/projects/new-project-starter/template/go.sum
 /home/mikes/projects/new-project-starter/template/go.work
 /home/mikes/projects/new-project-starter/template/integrations/README.md
 /home/mikes/projects/new-project-starter/template/integrations/runtime/README.md
@@ -189,10 +195,12 @@
 /home/mikes/projects/new-project-starter/template/pkg/workeradapter/README.md
 /home/mikes/projects/new-project-starter/template/pnpm-lock.yaml
 /home/mikes/projects/new-project-starter/template/pnpm-workspace.yaml
+/home/mikes/projects/new-project-starter/template/redocly.yaml
 /home/mikes/projects/new-project-starter/template/scripts/README.md
 /home/mikes/projects/new-project-starter/template/scripts/bootstrap.sh
 /home/mikes/projects/new-project-starter/template/scripts/check-go-coverage.sh
 /home/mikes/projects/new-project-starter/template/scripts/check-import-boundaries.sh
+/home/mikes/projects/new-project-starter/template/scripts/check-openapi.sh
 /home/mikes/projects/new-project-starter/template/scripts/configure-github-repo.sh
 /home/mikes/projects/new-project-starter/template/scripts/hash-password.sh
 /home/mikes/projects/new-project-starter/template/scripts/install-hooks.sh

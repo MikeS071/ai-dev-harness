@@ -15,7 +15,7 @@ Use this checklist as the execution spine for the first production release. Ever
 - [ ] Apply the first migration with `make migrate-up`.
 
 ## M2 Auth And Data
-- [ ] Replace bootstrap admin auth with your real identity model.
+- [ ] Replace bootstrap admin auth with Google OAuth or Clerk.
 - [ ] Expand `docs/openapi/openapi.yaml` beyond scaffold endpoints.
 - [ ] Replace starter tables in `migrations/` with product-specific schema.
 - [ ] Add authorization tests for every privileged route.

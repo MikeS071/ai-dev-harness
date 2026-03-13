@@ -26,6 +26,10 @@ jobs:
           cache: pnpm
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
+      - name: OpenAPI lint
+        run: pnpm run openapi:lint
+      - name: OpenAPI docs check
+        run: pnpm run openapi:check
       - name: Check formatting hooks prerequisites
         run: test -f .prettierrc.json && test -x .githooks/pre-commit
       - name: Check boundaries

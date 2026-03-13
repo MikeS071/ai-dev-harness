@@ -36,4 +36,4 @@ The starter ships with a bootstrap admin login flow so a new repository can star
 - `/v1/auth/login` issues the token
 - `/v1/auth/me` and `/v1/admin/status` demonstrate protected routes
 
-Replace the bootstrap admin credentials with your real identity provider or persistent user store before production launch.
+Replace the bootstrap admin credentials with Google OAuth or Clerk before production launch. If you keep a local auth service, document the callback, token exchange, and session model in OpenAPI.

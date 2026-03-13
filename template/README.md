@@ -12,6 +12,7 @@ A production-minded monorepo starter for multi-app, multi-service products with 
 - Cache: Redis
 - Object storage: MinIO / S3-compatible
 - API contracts: OpenAPI 3.1 scaffold in `docs/openapi/openapi.yaml`
+- Redocly linting and generated static API docs in `docs/openapi/index.html`
 
 ## Quick Start
 
@@ -48,6 +49,10 @@ Generate a bcrypt hash for a new bootstrap password:
 make auth-hash PASSWORD='replace-me'
 ```
 
+Production auth assumption:
+- treat the bootstrap login as a local starter only
+- plan to replace it with Google OAuth or Clerk before production launch
+
 Migration tooling:
 
 ```bash
@@ -76,6 +81,7 @@ Key references:
 - `SPEC.md`
 - `docs/API_CONTRACTS.md`
 - `docs/openapi/openapi.yaml`
+- `docs/openapi/index.html`
 - `docs/DB_SCHEMA_DRAFT.md`
 - `docs/MIGRATION_PLAN.md`
 - `docs/SECURITY_MODEL.md`
@@ -89,6 +95,7 @@ Key references:
 - `.githooks/pre-commit` for quick local checks
 - `scripts/install-hooks.sh` to activate hooks
 - `scripts/configure-github-repo.sh` to set labels, secrets, and branch protection
+- `scripts/check-openapi.sh` to lint the OpenAPI contract and verify generated docs
 - `.prettierrc.json` and `.prettierignore` for frontend/docs formatting
 - `scripts/check-go-coverage.sh` and Vitest thresholds enforce `80%` coverage
 - a real first SQL migration in `migrations/001_initial_schema.up.sql`

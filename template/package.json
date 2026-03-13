@@ -17,10 +17,16 @@
     "api:run": "go run ./apps/api/cmd/server",
     "api:test": "go test ./apps/api/... ./pkg/...",
     "api:coverage": "./scripts/check-go-coverage.sh 80",
+    "openapi:lint": "pnpm exec redocly lint docs/openapi/openapi.yaml",
+    "openapi:docs": "pnpm exec redocly build-docs docs/openapi/openapi.yaml --output docs/openapi/index.html",
+    "openapi:check": "./scripts/check-openapi.sh",
     "check-boundaries": "./scripts/check-import-boundaries.sh",
     "lint": "pnpm run web:check && pnpm run check-boundaries",
     "test": "go test ./... && pnpm run web:test",
     "coverage": "pnpm run api:coverage && pnpm run web:coverage"
+  },
+  "devDependencies": {
+    "@redocly/cli": "^1.34.5"
   },
   "pnpm": {
     "onlyBuiltDependencies": [

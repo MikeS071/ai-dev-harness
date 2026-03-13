@@ -9,8 +9,10 @@ A production-ready monorepo starter generator based on the ArchonHQ project shap
 - Go backend scaffold
 - Docker Compose local stack with Postgres
 - OpenAPI 3.1 starter contract
+- Redocly linting and generated static API docs
 - migration tooling wrappers
 - GitHub repo bootstrap automation
+- semantic version release workflow for the starter itself
 - `.agents` and `.codex` guidance copied into generated projects
 
 ## Create A Local Project
@@ -47,8 +49,10 @@ That flow now:
 - monorepo structure for apps, services, packages, integrations, docs, deploy assets, and migrations
 - SvelteKit + `shadcn-svelte`-ready frontend
 - Go API with bootstrap login, signed bearer tokens, and protected routes
+- docs and prompts that assume production auth will move to Google OAuth or Clerk
 - migration helpers and an initial SQL schema
 - OpenAPI scaffold and roadmap docs
+- Redocly-powered OpenAPI lint and generated docs checks
 - CI enforcing `80%` coverage for Go and frontend tests
 - `.agents`, `.codex`, `.github`, and repo hygiene files
 
@@ -56,3 +60,8 @@ That flow now:
 
 The starter itself is published as a GitHub template repository:
 - https://github.com/MikeS071/new-project-starter
+
+## Starter Releases
+
+The starter repo uses Release Please on `main` to cut semantic version release PRs and tags.
+Use conventional commits such as `feat: ...`, `fix: ...`, and `chore: ...` so version bumps are computed correctly.

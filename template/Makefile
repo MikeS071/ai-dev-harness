@@ -1,4 +1,4 @@
-.PHONY: help bootstrap up down api-run web-dev test lint repo-tree check-boundaries docker-config migrate-up migrate-down migrate-create coverage coverage-go coverage-web auth-hash
+.PHONY: help bootstrap up down api-run web-dev test lint repo-tree check-boundaries docker-config migrate-up migrate-down migrate-create coverage coverage-go coverage-web auth-hash openapi-lint openapi-docs openapi-check
 
 help:
 	@echo "Targets:"
@@ -9,6 +9,9 @@ help:
 	@echo "  make web-dev           # run web app locally"
 	@echo "  make test              # run Go + web tests"
 	@echo "  make coverage          # enforce 80%+ Go and web coverage"
+	@echo "  make openapi-lint      # lint the OpenAPI contract"
+	@echo "  make openapi-docs      # regenerate static API docs"
+	@echo "  make openapi-check     # verify the generated API docs are current"
 	@echo "  make migrate-up        # apply SQL migrations via migrate CLI"
 	@echo "  make migrate-down      # roll back one migration via migrate CLI"
 	@echo "  make migrate-create    # create a numbered migration, NAME=<name>"
@@ -43,6 +46,15 @@ coverage-go:
 
 coverage-web:
 	pnpm --dir apps/web test:coverage
+
+openapi-lint:
+	pnpm run openapi:lint
+
+openapi-docs:
+	pnpm run openapi:docs
+
+openapi-check:
+	pnpm run openapi:check
 
 lint:
 	pnpm --dir apps/web check

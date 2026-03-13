@@ -44,6 +44,8 @@ jobs:
           go test ./...
           ./scripts/check-go-coverage.sh 80
           ./scripts/check-import-boundaries.sh
+          pnpm run openapi:lint
+          pnpm run openapi:check
           pnpm --dir apps/web check
           pnpm --dir apps/web test:coverage
           pnpm --dir apps/web build

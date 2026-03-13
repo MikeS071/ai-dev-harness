@@ -51,7 +51,7 @@ The repo is organized for growth from day one:
 4. Maintain at least `80%` coverage for Go and frontend test suites.
 5. Prefer SvelteKit + `shadcn-svelte` conventions for frontend work.
 6. Use PostgreSQL as the durable source of truth.
-7. Replace starter auth scaffolding before calling the system production-ready.
+7. Replace starter auth scaffolding with Google OAuth or Clerk before calling the system production-ready.
 8. Do not leave placeholder routes or docs once real product behavior exists.
 
 ## Default Build Commands

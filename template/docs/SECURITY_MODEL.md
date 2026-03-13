@@ -19,10 +19,10 @@
 - password verification uses bcrypt hashes
 - bearer access tokens are signed and time-bound
 - protected routes must flow through auth middleware and role checks
-- replace bootstrap credentials with your real user store or identity provider before production launch
+- replace bootstrap credentials with Google OAuth or Clerk before production launch
 
 ## Required follow-up work
 - move bootstrap admin credentials out of local defaults before deployment
-- store users and sessions in PostgreSQL or an external identity system
+- finalize whether production identity lives in Clerk or a Google OAuth-backed local session layer
 - add refresh, revocation, and rotation flows if the product requires long-lived sessions
 - document authorization rules per route in `docs/API_CONTRACTS.md` and OpenAPI

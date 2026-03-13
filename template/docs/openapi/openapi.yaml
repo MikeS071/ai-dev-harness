@@ -3,19 +3,27 @@ info:
   title: __PROJECT_NAME__ API
   version: 0.1.0
   summary: Starter OpenAPI contract for a Go API with bootstrap auth and resource scaffolding.
+  license:
+    name: MIT
+    identifier: MIT
 servers:
   - url: http://localhost:8080
 security:
   - BearerAuth: []
 tags:
   - name: Health
+    description: Service health and readiness endpoints.
   - name: Auth
+    description: Authentication and actor identity endpoints.
   - name: Admin
+    description: Privileged administrative endpoints.
   - name: Resources
+    description: Placeholder product resource CRUD endpoints.
 paths:
   /v1/health:
     get:
       tags: [Health]
+      operationId: getHealth
       summary: Health check
       security: []
       responses:
@@ -25,10 +33,18 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
   /v1/auth/login:
     post:
       tags: [Auth]
+      operationId: loginWithBootstrapCredentials
       summary: Exchange bootstrap credentials for an access token
+      description: Local starter endpoint only. Replace with Google OAuth or Clerk before production.
       security: []
       requestBody:
         required: true
@@ -58,6 +74,7 @@ paths:
   /v1/auth/me:
     get:
       tags: [Auth]
+      operationId: getAuthenticatedActor
       summary: Return the authenticated actor
       responses:
         '200':
@@ -75,6 +92,7 @@ paths:
   /v1/admin/status:
     get:
       tags: [Admin]
+      operationId: getAdminStatus
       summary: Return bootstrap admin status
       responses:
         '200':
@@ -115,6 +133,7 @@ paths:
   /v1/resources:
     get:
       tags: [Resources]
+      operationId: listResources
       summary: List resources
       parameters:
         - in: query
@@ -135,12 +154,25 @@ paths:
       responses:
         '200':
           description: Resource list
+        '400':
+          description: Invalid filter or pagination input
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
     post:
       tags: [Resources]
+      operationId: createResource
       summary: Create a resource
       responses:
         '201':
           description: Resource created
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
   /v1/resources/{resource_id}:
     parameters:
       - in: path
@@ -150,22 +182,49 @@ paths:
           type: string
     get:
       tags: [Resources]
+      operationId: getResource
       summary: Get a resource
       responses:
         '200':
           description: Resource fetched
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
     patch:
       tags: [Resources]
+      operationId: updateResource
       summary: Update a resource
       responses:
         '200':
           description: Resource updated
+        '400':
+          description: Invalid patch request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
     delete:
       tags: [Resources]
+      operationId: deleteResource
       summary: Delete a resource
       responses:
         '204':
           description: Resource deleted
+        '404':
+          description: Resource not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
 components:
   securitySchemes:
     BearerAuth:
