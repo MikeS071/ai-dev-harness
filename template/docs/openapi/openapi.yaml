@@ -2,10 +2,244 @@ openapi: 3.1.0
 info:
   title: __PROJECT_NAME__ API
   version: 0.1.0
+  summary: Starter OpenAPI contract for a Go API with bootstrap auth and resource scaffolding.
+servers:
+  - url: http://localhost:8080
+security:
+  - BearerAuth: []
+tags:
+  - name: Health
+  - name: Auth
+  - name: Admin
+  - name: Resources
 paths:
   /v1/health:
     get:
+      tags: [Health]
       summary: Health check
+      security: []
       responses:
         '200':
           description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /v1/auth/login:
+    post:
+      tags: [Auth]
+      summary: Exchange bootstrap credentials for an access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Access token issued
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginEnvelope'
+        '400':
+          description: Invalid request body
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '401':
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /v1/auth/me:
+    get:
+      tags: [Auth]
+      summary: Return the authenticated actor
+      responses:
+        '200':
+          description: Authenticated actor
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ActorEnvelope'
+        '401':
+          description: Missing or invalid token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /v1/admin/status:
+    get:
+      tags: [Admin]
+      summary: Return bootstrap admin status
+      responses:
+        '200':
+          description: Admin status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    required: [status, role, user_id, email]
+                    properties:
+                      status:
+                        type: string
+                        example: ok
+                      role:
+                        type: string
+                        example: admin
+                      user_id:
+                        type: string
+                        example: bootstrap-admin
+                      email:
+                        type: string
+                        format: email
+        '401':
+          description: Missing or invalid token
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+        '403':
+          description: Authenticated but forbidden
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorEnvelope'
+  /v1/resources:
+    get:
+      tags: [Resources]
+      summary: List resources
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+        - in: query
+          name: page
+          schema:
+            type: integer
+            minimum: 1
+        - in: query
+          name: per_page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Resource list
+    post:
+      tags: [Resources]
+      summary: Create a resource
+      responses:
+        '201':
+          description: Resource created
+  /v1/resources/{resource_id}:
+    parameters:
+      - in: path
+        name: resource_id
+        required: true
+        schema:
+          type: string
+    get:
+      tags: [Resources]
+      summary: Get a resource
+      responses:
+        '200':
+          description: Resource fetched
+    patch:
+      tags: [Resources]
+      summary: Update a resource
+      responses:
+        '200':
+          description: Resource updated
+    delete:
+      tags: [Resources]
+      summary: Delete a resource
+      responses:
+        '204':
+          description: Resource deleted
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: SignedToken
+  schemas:
+    HealthResponse:
+      type: object
+      required: [status, service]
+      properties:
+        status:
+          type: string
+          example: ok
+        service:
+          type: string
+          example: __PROJECT_SLUG__-api
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          format: password
+    Actor:
+      type: object
+      required: [user_id, email, role]
+      properties:
+        user_id:
+          type: string
+        email:
+          type: string
+          format: email
+        role:
+          type: string
+          example: admin
+    LoginResponse:
+      type: object
+      required: [access_token, token_type, expires_at, actor]
+      properties:
+        access_token:
+          type: string
+        token_type:
+          type: string
+          example: Bearer
+        expires_at:
+          type: string
+          format: date-time
+        actor:
+          $ref: '#/components/schemas/Actor'
+    LoginEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/LoginResponse'
+    ActorEnvelope:
+      type: object
+      required: [data]
+      properties:
+        data:
+          $ref: '#/components/schemas/Actor'
+    ErrorEnvelope:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+            message:
+              type: string

@@ -4,14 +4,19 @@
 
 - JSON over HTTP
 - versioned under `/v1`
-- idempotency for mutating requests
-- correlation IDs for tracing
+- response envelopes use `data` on success and `error` on failure
+- correlation IDs should be propagated through handlers and async jobs
 - bearer token auth for protected routes
+- OpenAPI source of truth lives at `docs/openapi/openapi.yaml`
 
 ## Initial endpoint groups
 
 ### /v1/health
 - GET `/v1/health`
+
+### /v1/auth
+- POST `/v1/auth/login`
+- GET `/v1/auth/me`
 
 ### /v1/resources
 - POST `/v1/resources`
@@ -23,6 +28,12 @@
 ### /v1/admin
 - GET `/v1/admin/status`
 
-## Auth scaffolding note
+## Authentication scaffold
 
-The starter includes development-only bearer token middleware for protected routes. Replace it with your real auth provider before production use.
+The starter ships with a bootstrap admin login flow so a new repository can start immediately:
+- password verification uses bcrypt
+- access tokens are HMAC-signed bearer tokens with expiry
+- `/v1/auth/login` issues the token
+- `/v1/auth/me` and `/v1/admin/status` demonstrate protected routes
+
+Replace the bootstrap admin credentials with your real identity provider or persistent user store before production launch.

@@ -1,18 +1,19 @@
 # new-project-starter
 
-A one-command monorepo starter based on the structure, conventions, and documentation posture used in `archonhq`, but stripped of product-specific domain logic.
+A production-ready monorepo starter generator based on the ArchonHQ project shape, but generalized for new products.
 
-## What it gives you
+## Included Stack
 
-- `apps/`, `services/`, `pkg/`, `integrations/`, `docs/`, `deploy/`, `test/`
-- copied `.agents` and `.codex` context
-- GitHub hygiene: issue templates, PR template, CI, Dependabot, CODEOWNERS
-- Dockerized Go backend scaffold
-- SvelteKit + `shadcn-svelte`-ready frontend scaffold
-- Postgres, NATS, Redis, and MinIO local infrastructure
-- architecture, security, observability, API, roadmap, and migration doc templates
+- SvelteKit frontend scaffold
+- `shadcn-svelte`-ready component setup
+- Go backend scaffold
+- Docker Compose local stack with Postgres
+- OpenAPI 3.1 starter contract
+- migration tooling wrappers
+- GitHub repo bootstrap automation
+- `.agents` and `.codex` guidance copied into generated projects
 
-## Create a new local project
+## Create A Local Project
 
 ```bash
 ./scripts/create-project.sh my-project \
@@ -21,29 +22,37 @@ A one-command monorepo starter based on the structure, conventions, and document
   --github-owner your-handle
 ```
 
-## Create and publish to GitHub with `gh`
+## Create, Publish, And Configure A GitHub Repo
 
 ```bash
+BOOTSTRAP_SECRET_OPENAI_API_KEY=your-key \
 ./scripts/create-and-publish.sh my-project \
   --display-name "My Project" \
   --module github.com/your-org/my-project \
   --github-owner your-handle \
-  --private
+  --public
 ```
 
-## Stack assumptions baked into the starter
+That flow now:
+- generates the repo locally
+- commits the scaffold
+- creates the GitHub repo
+- pushes `main`
+- configures labels
+- uploads any `BOOTSTRAP_SECRET_*` values as repo secrets
+- applies branch protection against `build-and-check`
 
-- Backend: Go
-- Frontend: Node.js + SvelteKit
-- UI: `shadcn-svelte` compatible structure
-- Infra: Docker Compose
-- Database: PostgreSQL
-- Messaging: NATS
-- Cache: Redis
-- Object storage: MinIO/S3-compatible
+## What The Generated Repo Includes
 
-## Notes
+- monorepo structure for apps, services, packages, integrations, docs, deploy assets, and migrations
+- SvelteKit + `shadcn-svelte`-ready frontend
+- Go API with bootstrap login, signed bearer tokens, and protected routes
+- migration helpers and an initial SQL schema
+- OpenAPI scaffold and roadmap docs
+- CI enforcing `80%` coverage for Go and frontend tests
+- `.agents`, `.codex`, `.github`, and repo hygiene files
 
-- This starter does not ship domain logic.
-- It does ship structure, process, and implementation scaffolding.
-- Generated projects are initialized as local git repositories on `main`.
+## Template Repo
+
+The starter itself is published as a GitHub template repository:
+- https://github.com/MikeS071/new-project-starter

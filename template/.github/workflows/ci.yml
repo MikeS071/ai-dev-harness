@@ -31,13 +31,13 @@ jobs:
       - name: Check boundaries
         run: ./scripts/check-import-boundaries.sh
       - name: Go format
-        run: test -z "$(gofmt -l apps pkg)"
-      - name: Go tests
-        run: go test ./...
+        run: test -z "$(gofmt -l apps pkg cmd)"
+      - name: Go coverage gate
+        run: ./scripts/check-go-coverage.sh 80
       - name: Web checks
         run: pnpm --dir apps/web check
-      - name: Web unit tests
-        run: pnpm --dir apps/web test
+      - name: Web coverage gate
+        run: pnpm --dir apps/web test:coverage
       - name: Web build
         run: pnpm --dir apps/web build
       - name: Docker config

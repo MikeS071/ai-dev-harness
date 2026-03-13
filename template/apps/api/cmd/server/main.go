@@ -10,9 +10,14 @@ import (
 
 func main() {
 	cfg := config.Load()
+	handler, err := httpserver.New(cfg)
+	if err != nil {
+		log.Fatal(err)
+	}
+
 	addr := ":" + cfg.APIPort
 	log.Printf("starting %s API on %s", cfg.ProjectName, addr)
-	if err := http.ListenAndServe(addr, httpserver.New(cfg.ProjectName)); err != nil {
+	if err := http.ListenAndServe(addr, handler); err != nil {
 		log.Fatal(err)
 	}
 }

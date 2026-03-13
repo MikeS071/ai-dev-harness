@@ -2,10 +2,13 @@
 set -euo pipefail
 
 usage() {
-  cat <<'__USAGE__'
+  cat <<'USAGE'
 Usage:
-  ./scripts/create-and-publish.sh <slug> [create-project args...] [--public|--private]
-__USAGE__
+  ./scripts/create-and-publish.sh <slug> [create-project args...] [--public|--private] [--skip-configure]
+
+Environment:
+  BOOTSTRAP_SECRET_<NAME>=value  Upload GitHub secrets after repository creation
+USAGE
 }
 
 if [[ $# -lt 1 ]]; then
@@ -19,8 +22,8 @@ slug_seen="false"
 repo_slug=""
 module=""
 owner=""
+skip_configure="false"
 
-after_double_dash="false"
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --public)
@@ -29,6 +32,10 @@ while [[ $# -gt 0 ]]; do
       ;;
     --private)
       visibility="--private"
+      shift
+      ;;
+    --skip-configure)
+      skip_configure="true"
       shift
       ;;
     --module)
@@ -88,5 +95,9 @@ if command -v git >/dev/null 2>&1; then
 fi
 
 gh repo create "$remote_repo" "$visibility" --source "$destination" --remote origin --push
+
+if [[ "$skip_configure" != "true" ]]; then
+  "$destination/scripts/configure-github-repo.sh" "$remote_repo"
+fi
 
 echo "Published GitHub repository: https://github.com/$remote_repo"
