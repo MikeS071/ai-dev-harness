@@ -1,0 +1,12 @@
+FROM golang:1.24-alpine AS builder
+WORKDIR /src
+COPY go.mod go.work ./
+COPY apps ./apps
+COPY pkg ./pkg
+RUN go build -o /out/api ./apps/api/cmd/server
+
+FROM alpine:3.21
+WORKDIR /app
+COPY --from=builder /out/api /usr/local/bin/api
+EXPOSE 8080
+CMD ["/usr/local/bin/api"]
