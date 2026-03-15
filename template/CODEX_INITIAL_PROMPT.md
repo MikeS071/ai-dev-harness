@@ -31,7 +31,7 @@ Treat these files as the operating kit for the project:
 ## Repository Structure
 
 The repo is organized for growth from day one:
-- `apps/web` is the SvelteKit frontend and default product shell
+- `apps/web` is the React frontend and default operator shell
 - `apps/api` is the Go HTTP API and auth/resource starter surface
 - `apps/admin-cli` is for operator or internal command tools
 - `services/` is reserved for separately deployable services
@@ -49,7 +49,7 @@ The repo is organized for growth from day one:
 2. Keep the OpenAPI spec current when handlers change.
 3. Keep migrations and schema docs current when persistence changes.
 4. Maintain at least `80%` coverage for Go and frontend test suites.
-5. Prefer SvelteKit + `shadcn-svelte` conventions for frontend work.
+5. Prefer the existing React Router + Tailwind dashboard conventions for frontend work.
 6. Use PostgreSQL as the durable source of truth.
 7. Replace starter auth scaffolding with Google OAuth or Clerk before calling the system production-ready.
 8. Do not leave placeholder routes or docs once real product behavior exists.

@@ -1,26 +1,24 @@
-import { svelteTesting } from "@testing-library/svelte/vite";
-import { sveltekit } from "@sveltejs/kit/vite";
+import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [sveltekit(), svelteTesting()],
+  plugins: [react()],
   test: {
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
-    include: ["src/**/*.test.ts"],
+    include: ["src/**/*.test.{ts,tsx}"],
     coverage: {
       provider: "v8",
       reporter: ["text", "json-summary"],
       exclude: [
-        ".svelte-kit/**",
         "coverage/**",
         "tests/e2e/**",
-        "src/app.d.ts",
-        "svelte.config.js",
+        "dist/**",
+        "src/main.tsx",
+        "src/vite-env.d.ts",
         "vite.config.ts",
         "vitest.config.ts",
-        "playwright.config.ts",
-        "src/routes/+layout.svelte"
+        "playwright.config.ts"
       ],
       thresholds: {
         lines: 80,

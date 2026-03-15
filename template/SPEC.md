@@ -12,8 +12,8 @@ Build `__PROJECT_NAME__` with:
 ## Initial technical assumptions
 
 - Backend: Go
-- Frontend: SvelteKit + TypeScript
-- UI system: `shadcn-svelte` compatible structure
+- Frontend: React + TypeScript
+- UI system: Tailwind CSS v4 dashboard shell with shared route and layout primitives
 - Durable store: PostgreSQL
 - Realtime/eventing: NATS
 - Cache: Redis

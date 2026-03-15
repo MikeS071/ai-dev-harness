@@ -12,5 +12,5 @@ Architecture, API, and roadmap docs must be updated as the code evolves.
 ## ADR-004 Docker-first local backend
 Use Docker Compose for local infrastructure and a Go API service with direct local run support.
 
-## ADR-005 SvelteKit + shadcn-svelte frontend
-Use SvelteKit as the frontend application layer and maintain `shadcn-svelte`-compatible structure for UI composition.
+## ADR-005 React operator dashboard frontend
+Use React with React Router data mode and Tailwind CSS v4 as the frontend application layer, keeping a shared dashboard shell with a dark slate sidebar, light content canvas, and restrained accent palette.

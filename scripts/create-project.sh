@@ -82,7 +82,6 @@ mkdir -p "$destination"
 tar \
   --exclude='.git' \
   --exclude='node_modules' \
-  --exclude='.svelte-kit' \
   --exclude='coverage' \
   --exclude='build' \
   --exclude='dist' \
@@ -103,7 +102,6 @@ replace_token() {
   done < <(find "$destination" \
     \( -path '*/.git/*' \
     -o -path '*/node_modules/*' \
-    -o -path '*/.svelte-kit/*' \
     -o -path '*/coverage/*' \
     -o -path '*/build/*' \
     -o -path '*/dist/*' \) -prune \

@@ -6,4 +6,6 @@ All automated agents working in this repository must:
 - add tests for new behavior
 - avoid speculative architecture changes without ADR updates
 - validate security assumptions before merging sensitive changes
-- use `shadcn-svelte` official docs and https://www.shadcn-svelte.com/llms.txt for component work
+- keep `apps/web` aligned with the React Router + Tailwind dashboard shell
+- preserve the dark slate sidebar, light content canvas, and blue/emerald/rose/amber accent palette
+- use official React Router, Tailwind CSS, Recharts, and Lucide docs for frontend work

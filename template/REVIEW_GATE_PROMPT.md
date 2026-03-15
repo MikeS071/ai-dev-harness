@@ -5,5 +5,5 @@ Before closing a milestone:
 - verify tests exist for new behavior
 - verify boundary rules were not broken
 - verify security assumptions still hold
-- verify the frontend stack still aligns with SvelteKit and `shadcn-svelte` conventions
+- verify the frontend stack still aligns with the React Router + Tailwind dashboard shell
 - record any remaining gaps explicitly

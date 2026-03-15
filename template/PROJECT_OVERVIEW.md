@@ -8,7 +8,7 @@
 
 The starter assumes:
 - a control/API surface in Go
-- a SvelteKit web application
+- a React operator dashboard web application
 - background and orchestration services
 - PostgreSQL for durable state
 - NATS for eventing and realtime fanout

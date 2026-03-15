@@ -20,7 +20,7 @@
 - migration application flow
 
 ## Frontend tests
-- SvelteKit route smoke tests
+- React route smoke tests
 - component utility tests
 - critical user-flow happy paths
 - Playwright smoke test for the default landing page

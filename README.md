@@ -4,8 +4,10 @@ A production-ready monorepo starter generator based on the ArchonHQ project shap
 
 ## Included Stack
 
-- SvelteKit frontend scaffold
-- `shadcn-svelte`-ready component setup
+- React + Vite frontend scaffold
+- Tailwind CSS v4 operator dashboard shell
+- React Router data-mode routing with `createBrowserRouter`
+- Recharts and Lucide React for dashboard visuals
 - Go backend scaffold
 - Docker Compose local stack with Postgres
 - OpenAPI 3.1 starter contract
@@ -47,7 +49,7 @@ That flow now:
 ## What The Generated Repo Includes
 
 - monorepo structure for apps, services, packages, integrations, docs, deploy assets, and migrations
-- SvelteKit + `shadcn-svelte`-ready frontend
+- React + Tailwind v4 dashboard frontend with a dark slate sidebar and light work surface
 - Go API with bootstrap login, signed bearer tokens, and protected routes
 - docs and prompts that assume production auth will move to Google OAuth or Clerk
 - migration helpers and an initial SQL schema

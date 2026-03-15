@@ -1,10 +1,12 @@
 # __PROJECT_NAME__
 
-A production-minded monorepo starter for multi-app, multi-service products with SvelteKit on the frontend, Go on the backend, Docker for local infrastructure, and disciplined docs from day one.
+A production-minded monorepo starter for multi-app, multi-service products with a React operator dashboard on the frontend, Go on the backend, Docker for local infrastructure, and disciplined docs from day one.
 
 ## Stack
 
-- Frontend: SvelteKit + `shadcn-svelte`-ready structure
+- Frontend: React + Vite + Tailwind CSS v4
+- Routing: React Router data mode with `createBrowserRouter`
+- Charts and icons: Recharts + Lucide React
 - Backend: Go HTTP API
 - Infra: Docker Compose
 - Database: PostgreSQL
@@ -68,12 +70,13 @@ make coverage
 
 ## Frontend Notes
 
-This starter is pre-shaped for `shadcn-svelte` manual installation and agent-friendly implementation.
+This starter is pre-shaped around a reusable operator dashboard shell.
 
 Key references:
-- Manual install: https://www.shadcn-svelte.com/docs/installation/manual
-- SvelteKit install: https://www.shadcn-svelte.com/docs/installation/sveltekit
-- LLM context index: https://www.shadcn-svelte.com/llms.txt
+- React Router docs: https://reactrouter.com/
+- Tailwind CSS docs: https://tailwindcss.com/docs
+- Recharts docs: https://recharts.org/
+- Lucide docs: https://lucide.dev/
 
 ## Included Documentation
 

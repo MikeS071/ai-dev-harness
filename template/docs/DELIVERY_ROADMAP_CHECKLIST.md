@@ -22,7 +22,7 @@ Use this checklist as the execution spine for the first production release. Ever
 
 ## M3 API And UI Delivery
 - [ ] Implement the first real `/v1/resources` workflow end to end.
-- [ ] Add SvelteKit route tests for primary product flows.
+- [ ] Add React route tests for primary product flows.
 - [ ] Ensure API contracts and UI states stay in sync.
 - [ ] Publish example curl requests or client snippets in docs.
 
