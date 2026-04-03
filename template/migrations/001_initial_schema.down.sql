@@ -1,4 +1,0 @@
-DROP TABLE IF EXISTS resources;
-DROP TABLE IF EXISTS workspaces;
-DROP TABLE IF EXISTS user_sessions;
-DROP TABLE IF EXISTS app_users;

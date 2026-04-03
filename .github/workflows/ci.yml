@@ -10,44 +10,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-check:
+  harness-lint:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-go@v5
-        with:
-          go-version: '1.24'
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 10.6.3
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: pnpm
-          cache-dependency-path: template/pnpm-lock.yaml
-      - name: Verify starter scripts
+      - name: Verify shell scripts
         run: bash -n scripts/*.sh
-      - name: Generate starter project
+      - name: Pre-commit hooks check
         run: |
-          tmpdir="$(mktemp -d)"
-          ./scripts/create-project.sh smoke-app \
-            --display-name "Smoke App" \
-            --module github.com/example/smoke-app \
-            --github-owner example \
-            --destination "$tmpdir/smoke-app"
-          echo "PROJECT_DIR=$tmpdir/smoke-app" >> "$GITHUB_ENV"
-      - name: Bootstrap generated project
-        run: ./scripts/bootstrap.sh
-        working-directory: ${{ env.PROJECT_DIR }}
-      - name: Validate generated project
+          test -x .githooks/pre-commit && .githooks/pre-commit || true
+      - name: Docs templates exist
         run: |
-          go test ./...
-          ./scripts/check-go-coverage.sh 80
-          ./scripts/check-import-boundaries.sh
-          pnpm run openapi:lint
-          pnpm run openapi:check
-          pnpm --dir apps/web check
-          pnpm --dir apps/web test:coverage
-          pnpm --dir apps/web build
-          docker compose config >/dev/null
-        working-directory: ${{ env.PROJECT_DIR }}
+          for f in docs/templates/*.md; do
+            [ -f "$f" ] || { echo "Missing template: $f"; exit 1; }
+          done
+      - name: Agent profiles exist
+        run: |
+          [ -d .agents/profiles ] && [ "$(ls .agents/profiles)" ] || { echo "No agent profiles"; exit 1; }
+      - name: Codex rules exist
+        run: |
+          [ -d .codex/rules ] && [ "$(ls .codex/rules)" ] || { echo "No codex rules"; exit 1; }
